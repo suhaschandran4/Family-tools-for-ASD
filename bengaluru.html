@@ -990,7 +990,7 @@ async function drawSlip(){
   y+=8;x.fillStyle='#d5d8db';x.fillRect(M,y,TW,2);y+=50;
   const items=slipList(),footH=two?200:150,tx=M+92,IW=Wd-M-tx;let n=0;
   for(const c of items){
-    const nm=lines(c.name,f(700,31),IW-200),of=lines(c.offers,f(400,25),IW),ad=lines(c.addr,f(400,25),IW);
+    x.font=f(700,29);const kw=x.measureText(L.km(fmt(c.d))).width,nm=lines(c.name,f(700,31),IW-Math.max(200,kw+28)),of=lines(c.offers,f(400,25),IW),ad=lines(c.addr,f(400,25),IW);
     const ph=hasDigits(c.phone)?`${L.phone}: ${c.phone.replace(/;/g,',')}`:c.sj===1?L.opd:c.phone||'';
     const h=nm.length*40+of.length*33+ad.length*33+(ph?42:0)+(c.web?34:0)+(shown(c)?0:34)+30;
     if(y+h>Hd-footH-20)break;
